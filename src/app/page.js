@@ -1,103 +1,245 @@
-import Image from "next/image";
+import React from 'react';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+  //Listados
+  const productos = [{ "id": 1, "nombre": "Mouse", "precio": "$25", "categoria": { "id": 1, "nombre": "Periferico" } },
+  { "id": 2, "nombre": "Teclado", "precio": "$60", "categoria": { "id": 2, "nombre": "Periferico" }},
+  { "id": 3, "nombre": "Monitor", "precio": "$100", "categoria": { "id": 1, "nombre": "Periferico" } },
+  { "id": 4, "nombre": "Mousepad", "precio": "$40", "categoria": { "id": 1, "nombre": "Accesorio" } },
+  { "id": 5, "nombre": "Audifonos", "precio": "$70", "categoria": { "id": 3, "nombre": "Periferico" } }];
+
+  const usuarios = [
+    { id: 1, nombre: "Juan", direccion: { calle: "Carrera 7", ciudad: "Bogotá", pais: "Colombia"} },
+    { id: 2, nombre: "Luis", direccion: { calle: "Calle 72", ciudad: "Barranquilla", pais: "Colombia" } },
+    { id: 3, nombre: "Carlos", direccion: { calle: "Avenida Las Palmas", ciudad: "Medellín", pais: "Colombia"} },
+    { id: 4, nombre: "John", direccion: { calle: "Calle 10", ciudad: "Cali", pais: "Colombia"}},
+    { id: 5, nombre: "Pedro", direccion: { calle: "Calle de la Ronda", ciudad: "Cartagena", pais:"Colombia" } },
+  ];
+
+  const cursos = [
+  { id: 1, nombre: "React", modulos: [{ nombre: "Componentes" }, { nombre: "Hooks" }] },
+  { id: 2, nombre: "Next.js", modulos: [{ nombre: "SSR" }, { nombre: "Static Props" }] },
+  { id: 3, nombre: "Node.js", modulos: [{ nombre: "Express" }, { nombre: "Middlewares" }]
+  },
+  { id: 4, nombre: "Django", modulos: [{ nombre: "Modelos" }, { nombre: "Templates" }] },
+  { id: 5, nombre: "Flutter", modulos: [{ nombre: "Widgets" }, { nombre: "StateManagement" }] },
+  ];
+
+  const pedidos = [
+  { id: 1, cliente: "Ana", productos: [{ nombre: "Camiseta", cantidad: 2 }, { nombre: "Gorra", cantidad: 1 }] },
+  { id: 2, cliente: "Luis", productos: [{ nombre: "Zapatos", cantidad: 1 }, { nombre: "Bolso", cantidad: 2 }] },
+  { id: 3, cliente: "Marta", productos: [{ nombre: "Pantalón", cantidad: 3 }] },
+  { id: 4, cliente: "John", productos: [{ nombre: "Sudadera", cantidad: 1 }, { nombre: "Gorra", cantidad: 2 }] },
+  { id: 5, cliente: "Pedro", productos: [{ nombre: "Camiseta", cantidad: 5 }] },
+  ];
+
+  const blogs = [
+{
+id: 1,
+titulo: "Aprendiendo React",
+autor: { nombre: "Ana", pais: "Colombia" },
+categorias: ["JavaScript", "Frontend"],
+comentarios: [
+{
+usuario: "Luis",
+texto: "Muy útil",
+respuestas: [
+{
+usuario: "Marta",
+texto: "Totalmente de acuerdo",
+reacciones: [
+{ tipo: "like", usuario: { nombre: "Pedro", rol: "Estudiante" } },
+{ tipo: "love", usuario: { nombre: "John", rol: "Desarrollador" } }
+]
+}
+]
+}
+]
+},
+{
+id: 2,
+titulo: "Next.js SSR",
+autor: { nombre: "Luis", pais: "México" },
+categorias: ["JavaScript", "SSR"],
+comentarios: [
+{
+usuario: "Marta",
+texto: "Interesante",
+respuestas: [
+{
+usuario: "Ana",
+texto: "Lo probaré",
+reacciones: [
+{ tipo: "like", usuario: { nombre: "Luis", rol: "Frontend Dev" } }
+]
+}
+]
+}
+]
+},
+{
+id: 3,
+titulo: "Node.js API",
+autor: { nombre: "John", pais: "USA" },
+categorias: ["Backend", "API"],
+comentarios: [
+{
+usuario: "Pedro",
+texto: "Me sirvió mucho",
+respuestas: [
+{
+usuario: "Luis",
+texto: "Gracias por compartir",
+reacciones: [
+{ tipo: "clap", usuario: { nombre: "Ana", rol: "Fullstack Dev" } }
+]
+}
+]
+}
+]
+},
+{
+id: 4,
+titulo: "Django ORM",
+autor: { nombre: "Marta", pais: "España" },
+categorias: ["Backend", "Python"],
+comentarios: [
+{
+usuario: "Ana",
+texto: "Claro y conciso",
+respuestas: [
+{
+usuario: "John",
+texto: "Lo usaré en mi proyecto",
+reacciones: [
+{ tipo: "like", usuario: { nombre: "Luis", rol: "Backend Dev" } }
+]
+}
+]
+}
+]
+},
+{
+id: 5,
+titulo: "Flutter Widgets",
+autor: { nombre: "Pedro", pais: "Portugal" },
+categorias: ["Mobile", "UI"],
+comentarios: [
+{
+usuario: "Luis",
+texto: "Genial explicación",
+respuestas: [
+{
+usuario: "Marta",
+texto: "Muy claro todo",
+reacciones: [
+{ tipo: "love", usuario: { nombre: "Ana", rol: "UI Designer" } }
+]
+}
+]
+}
+]
+}
+];
+
+  return (
+    // Contenedor para realizar el llamado de las listas
+    <div>
+    
+      <section className="section productos-section">
+        <h2>Productos</h2>
+        {productos.map((producto,i) => (
+          <div key={i} className="item-card producto-card">
+            <p><strong>ID:</strong> {producto.id}</p>
+            <p><strong>Nombre:</strong> {producto.nombre}</p>
+            <p><strong>Precio:</strong> {producto.precio}</p>
+            <p><strong>Categoría:</strong> {producto.categoria.nombre}</p>
+          </div>
+        ))}
+      </section>
+
+      
+      <hr className="divider" />
+
+     
+      <section className="section usuarios-section">
+        <h2>Usuarios</h2>
+        {usuarios.map((usuario,i) => (
+          <div key={i} className="item-card usuario-card">
+            <p><strong>ID:</strong> {usuario.id}</p>
+            <p><strong>Nombre:</strong> {usuario.nombre}</p>
+            <p><strong>Dirección:</strong> {usuario.direccion.calle}, {usuario.direccion.ciudad}, {usuario.direccion.pais}</p>
+          </div>
+        ))}
+      </section>
+
+      
+      <hr className="divider" />
+
+      <section className="section cursos-section">
+        <h2>Cursos</h2>
+        {cursos.map((curso,i) => (
+          <div key={i} className="item-card curso-card">
+            <h3>{curso.nombre}</h3>
+            <h4>Módulos:</h4>
+            <ul>
+              {curso.modulos.map((modulo, index) => (
+                <li key={index}>{modulo.nombre}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+    
+      <hr className="divider" />
+
+      
+      <section className="section pedidos-section">
+        <h2>Pedidos</h2>
+        {pedidos.map((pedido,i) => (
+          <div key={i} className="item-card pedido-card">
+            <h3>Pedido ID: {pedido.id} - Cliente: {pedido.cliente}</h3>
+            <h4>Productos:</h4>
+            <ul>
+              {pedido.productos.map((producto, index) => (
+                <li key={index}>{producto.nombre} - Cantidad: {producto.cantidad}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+        <hr className="divider" />
+
+        <section className="section blogs-section">
+          <h2>blogs</h2>
+          {blogs.map((blogs,i)=>(
+            <div key={i} className="item-card blogs-card">
+            <h3>Libro ID: {blogs.id} {blogs.titulo} <h1>Autor: {blogs.autor.nombre}</h1><h1>Pais: {blogs.autor.pais}</h1><h1>Categorias: {blogs.categorias.join(', ')}</h1></h3>
+            <h4>comentarios:</h4>
+            <ul>
+              {blogs.comentarios.map((coment, i) => (
+                <div>
+                <li key={i}>{coment.usuario} - Comentario: {coment.texto}</li>
+               -- Respuestas
+                {coment.respuestas.map((resp,i)=>(
+                <li key={i}>{resp.usuario} - Comentario: {resp.texto}</li>
+              
+              ))}  
+              </div>
+              ))}
+              
+
+
+            </ul>
+          </div>
+          ))}
+
+        </section>
+
     </div>
   );
 }

@@ -20,7 +20,152 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+.blogs-section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.blogs-section h2 {
+  color: #555;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+/* Estilos de las secciones principales */
+.section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  color: #555;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Estilos de las tarjetas de cada item */
+.item-card {
+  background-color: #f9f9f9;
+  border-left: 5px solid #007bff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+/* Estilos para las tarjetas de cada tipo de dato */
+.producto-card { border-color: #007bff; }
+.usuario-card { border-color: #28a745; }
+.curso-card { border-color: #ffc107; }
+.pedido-card { border-color: #dc3545; }
+.blogs-card {border-color: blueviolet;}
+
+/* Estilos de los títulos y textos */
+.item-card h3 {
+  margin: 0 0 10px 0;
+  color: #343a40;
+}
+
+.item-card p, .item-card li {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+/* Estilos de las listas anidadas */
+.item-card ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.item-card ul li {
+  background-color: #e9ecef;
+  padding: 5px 10px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+/* Estilos para el separador */
+.divider {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  margin: 40px 0;
+}
+
+/* Agregando el nuevo código CSS aquí */
+
+/* Estilos para la sección principal de blogs */
+.blogs-section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.blogs-section h2 {
+  color: #555;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Estilos de las tarjetas de cada blog */
+.item-card.pedido-card { /* Usando el selector más específico para evitar conflictos */
+  background-color: #f9f9f9;
+  border-left: 5px solid #dc3545; /* color de la tarjeta de pedidos */
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+/* Estilos para los títulos y subtítulos */
+.item-card h3 {
+  margin: 0 0 10px 0;
+  color: #343a40;
+}
+
+.item-card h4 {
+  margin: 10px 0 5px 0;
+  color: #6c757d;
+  font-size: 1.1em;
+}
+
+/* Estilos para las listas de comentarios y respuestas */
+.item-card ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+/* Estilo para cada elemento de la lista (comentario o respuesta) */
+.item-card ul div li {
+  background-color: #e9ecef;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  word-wrap: break-word; /* Evita que el texto se desborde */
+}
+
+/* Estilo para el separador visual */
+.item-card ul div {
+  margin-bottom: 15px;
+}
+
+/* Estilo para las respuestas anidadas */
+.item-card ul div li + li {
+  background-color: #f4f4f9; /* Un color ligeramente diferente para las respuestas */
+  margin-left: 20px;
 }
